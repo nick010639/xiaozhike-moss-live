@@ -1,0 +1,7 @@
+numpy==2.2.6
+websockets==15.0.1
+pywebrtc-audio==0.2.0
+pyserial==3.5
+sherpa-onnx==1.12.26
+esptool==4.11.0
+pypinyin==0.55.0

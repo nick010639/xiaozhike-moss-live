@@ -1,0 +1,11 @@
+idf_component_register(SRCS "main.c" "audio.c" "oled.cpp" "follow.cpp" INCLUDE_DIRS "." PRIV_REQUIRES esp_driver_i2s esp_driver_i2c esp_driver_usb_serial_jtag esp_driver_gpio esp_driver_ledc esp_wifi esp_netif esp_event nvs_flash lwip mbedtls)
+
+if(PAPERBOT_EDITION STREQUAL "paper")
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE PAPERBOT_ROLE=80 PAPERBOT_PROFILE="paper")
+elseif(PAPERBOT_EDITION STREQUAL "white")
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE PAPERBOT_ROLE=87 PAPERBOT_PROFILE="white")
+elseif(NOT PAPERBOT_EDITION OR PAPERBOT_EDITION STREQUAL "legacy")
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE PAPERBOT_ROLE=68 PAPERBOT_PROFILE="legacy")
+else()
+    message(FATAL_ERROR "PAPERBOT_EDITION must be legacy, paper, or white")
+endif()

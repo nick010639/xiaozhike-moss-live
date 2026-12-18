@@ -1,0 +1,14 @@
+__pycache__/
+.venv/
+.private/
+recordings/
+wake-model/
+*.log
+*.wav
+*.tar.bz2
+firmware/build/
+firmware/sdkconfig*
+!firmware/sdkconfig.defaults
+port-s3/
+character.json
+images/
